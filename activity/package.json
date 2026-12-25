@@ -1,0 +1,11 @@
+{
+  "name": "blood-oath-activity",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/client.ts --bundle --minify --format=iife --outfile=public/_discord.js",
+    "deploy": "wrangler deploy",
+    "test": "node --experimental-strip-types --test test.mjs"
+  },
+  "dependencies": { "@discord/embedded-app-sdk": "^2.0.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "wrangler": "^4.0.0" }
+}

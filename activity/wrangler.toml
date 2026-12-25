@@ -1,0 +1,11 @@
+name = "blood-oath-activity"
+main = "src/worker.ts"
+compatibility_date = "2026-01-01"
+# Keeps DISCORD_CLIENT_ID set in the dashboard across deployments
+keep_vars = true
+
+[build]
+command = "npm run build"
+
+[assets]
+directory = "./public"
