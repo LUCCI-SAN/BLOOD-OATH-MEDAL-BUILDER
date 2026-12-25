@@ -17,3 +17,13 @@ test("proxies the site and adds the Discord script", async () => {
     "https://ace-kyle.github.io/OPBR-medal-set-builder/a.js",
   ]);
 });
+
+test("lists the site's files", async () => {
+  globalThis.fetch = async () =>
+    new Response('<script src="./js/app.js?v=2"></script><link href="data/m.json"><img src="a.png">');
+  const res = await worker.fetch(new Request("https://w.dev/_files"), {});
+  assert.equal(await res.text(), [
+    "https://ace-kyle.github.io/OPBR-medal-set-builder/js/app.js?v=2",
+    "https://ace-kyle.github.io/OPBR-medal-set-builder/data/m.json",
+  ].join("\n"));
+});
