@@ -1,6 +1,8 @@
 import "dotenv/config";
 import { Client, GatewayIntentBits } from "discord.js";
 import { closeDatabase } from "./database/connection";
+import { autocomplete, commands, execute } from "./commands";
+import { startSync } from "./data/sync";
 
 const token = process.env.DISCORD_TOKEN;
 
@@ -12,8 +14,23 @@ if (!token) {
     intents: [GatewayIntentBits.Guilds],
   });
 
-  client.once("ready", (readyClient) => {
+  client.once("ready", async (readyClient) => {
     console.log(`BLOOD OATH MEDAL BUILDER is online as ${readyClient.user.tag}`);
+    startSync(process.env.DATA_URL, Number(process.env.SYNC_HOURS));
+    try {
+      await readyClient.application.commands.set(commands);
+    } catch (error) {
+      console.error("Failed to register commands:", error);
+    }
+  });
+
+  client.on("interactionCreate", async (interaction) => {
+    try {
+      if (interaction.isAutocomplete()) await autocomplete(interaction);
+      else if (interaction.isChatInputCommand()) await execute(interaction);
+    } catch (error) {
+      console.error("Interaction failed:", error);
+    }
   });
 
   client.on("error", (error) => {
